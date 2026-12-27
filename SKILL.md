@@ -40,6 +40,16 @@ curl -s https://example.com | grep -oiE '<title>[^<]*|<meta[^>]*(description|rob
 
 If the last command does not show the title, description and main heading, the page depends on JavaScript for them.
 
+**Real links.** Search engines follow `<a href="/page">`. A button or a `div` that changes the page with a click handler is a dead end to them, and to people who open links in a new tab. This is common in generated apps. Run this in the browser console on each main page. It lists links with no usable address, and other things that act like links:
+
+```js
+[...document.querySelectorAll('a:not([href]), a[href="#"], a[href^="javascript:"], [role="link"]:not(a), [onclick]:not(a, button, input)')]
+```
+
+Handlers added by a framework do not show up there, so also search the code for `router.push`, `navigate(` and `onClick` on cards and menu items.
+
+**The same page on a phone.** Google indexes the phone version. Text, links, headings, images and structured data that exist only on the desktop layout may not count. Making them smaller, or folding them into a section that is still in the HTML, is fine. Leaving them out is not. Do not load main content only after a tap or a swipe.
+
 **One address per page**
 - One version only: https, and either www or not. The others redirect permanently.
 - A canonical link on each page, pointing to its own clean address. A shared layout that gives every page the homepage's canonical tells Google to ignore the rest.
@@ -81,6 +91,8 @@ A new site is usually found first by people searching its name. Check that it ra
 
 Pages made in bulk with only the city or keyword changed are treated as spam. Publish a page when it has something of its own to say.
 
+**Text written with AI** is allowed, but a person who knows the subject must check it before it goes live. Google's guidance has called this critical since October 2026, and it covers titles, descriptions and alt text too. For each page, check names, numbers, dates, prices, quotes and links against a source, remove what cannot be confirmed, and add something the model could not know. Claude can list the claims and find sources, but it should not sign off its own text.
+
 **AI search.** Google says no special files or markup are needed for its AI features, so `llms.txt` and rewriting pages "for AI" are not worth the time there. What helps is the same work: pages that can be crawled, clear answers, original information and accurate facts about who is behind the site. Decide on purpose whether AI crawlers may read the site, and check that `robots.txt` and the firewall match the decision.
 
 ## Account steps for the user
@@ -90,7 +102,7 @@ Give these as short numbered steps. The user signs in and does them.
 1. **Google Search Console:** add the site as a Domain property, verify with the DNS record, submit the sitemap, then inspect the homepage and request indexing.
 2. **Bing Webmaster Tools:** import from Search Console. It takes a minute, and Bing's index is also used by some other search and AI products.
 3. **IndexNow:** tells Bing and some other engines about new and changed pages. Google does not take part. Worth it for sites that publish or change often. Many hosts and plugins have it built in.
-4. **Google Business Profile:** only for a business with a real location or service area.
+4. **Google Business Profile:** only for a business with a real location or service area. Search for the business on Google Maps first. If a profile exists already, claim it instead of making a second one.
 
 For IndexNow, host a text file named after the key at the root of the site, then send changed addresses when they are published:
 

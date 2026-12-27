@@ -29,9 +29,9 @@ Submitting a site to Google makes it possible to appear. It does not make anyone
 
 | Area | Included |
 |---|---|
-| **Reach** | Blockers, robots.txt, canonicals, sitemap, server-rendered content |
+| **Reach** | Blockers, robots.txt, canonicals, sitemap, server-rendered content, real links, same content on phones |
 | **Meaning** | Titles, descriptions, headings, links, link previews, structured data |
-| **Worth finding** | Real searches, narrow topics, original pages, honest mentions |
+| **Worth finding** | Real searches, narrow topics, original pages, checked AI text, honest mentions |
 | **Accounts** | Search Console, Bing Webmaster Tools, IndexNow, Business Profile |
 | **Out of date advice** | llms.txt for Google, FAQ markup, sitemap priority |
 
