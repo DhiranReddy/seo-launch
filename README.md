@@ -71,7 +71,9 @@ It never promises a ranking or a date. Search rules change often, so it checks c
 [Premium Interactions](https://github.com/DhiranReddy/premium-interactions) ·
 [Immersive Storefront](https://github.com/DhiranReddy/immersive-storefront) ·
 [Remove AI Tells](https://github.com/DhiranReddy/remove-ai-tells) ·
-[Design Translator](https://github.com/DhiranReddy/design-translator)
+[Design Translator](https://github.com/DhiranReddy/design-translator) ·
+[Site Motion](https://github.com/DhiranReddy/site-motion) ·
+[UI Library Picker](https://github.com/DhiranReddy/ui-library-picker)
 
 ## License
 
